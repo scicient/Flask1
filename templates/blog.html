@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}博客列表{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>📝 博客列表</h1>
+        {% if current_user.is_authenticated %}
+            <a href="/new" class="btn">✍️ 写新文章</a>
+        {% else %}
+            <a href="/login" class="btn" style="background: #666;">🔐 登录后发布</a>
+        {% endif %}
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}" style="padding: 12px; border-radius: 5px; margin-bottom: 15px;
+                    {% if category == 'success' %}background: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+                    {% else %}background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if posts %}
+        {% for post in posts %}
+        <div class="post-item">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <a href="/post/{{ post.id }}">{{ post.title }}</a>
+                    <div class="post-meta">
+                        <span>📅 {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                        {% if post.author %}
+                            <span style="margin-left: 15px;">✍️ {{ post.author.username }}</span>
+                        {% endif %}
+                        <div style="margin-top: 5px; color: #666; font-size: 14px;">
+                            {{ post.content[:80] }}...
+                        </div>
+                    </div>
+                </div>
+                {% if current_user.is_authenticated and current_user.id == post.user_id %}
+                    <a href="/delete/{{ post.id }}"
+                       onclick="return confirm('确定要删除这篇文章吗？')"
+                       style="color: #dc3545; text-decoration: none; font-size: 20px; padding: 5px 10px;">
+                        🗑️
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="color: #999; text-align: center; padding: 30px 0; font-size: 18px;">
+            📭 还没有文章
+            {% if current_user.is_authenticated %}
+                ，<a href="/new" style="color: #667eea;">发布第一篇吧！</a>
+            {% else %}
+                ，<a href="/login" style="color: #667eea;">登录后发布第一篇吧！</a>
+            {% endif %}
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

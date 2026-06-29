@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}注册{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h1>📝 注册账号</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}" style="padding: 12px; border-radius: 5px; margin-bottom: 15px;
+                    {% if category == 'success' %}background: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+                    {% else %}background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="post">
+        <div style="margin-bottom: 15px;">
+            <label for="username" style="display: block; font-weight: bold; margin-bottom: 5px;">用户名</label>
+            <input type="text" id="username" name="username" required
+                   style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="email" style="display: block; font-weight: bold; margin-bottom: 5px;">邮箱</label>
+            <input type="email" id="email" name="email" required
+                   style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="password" style="display: block; font-weight: bold; margin-bottom: 5px;">密码</label>
+            <input type="password" id="password" name="password" required
+                   style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="confirm_password" style="display: block; font-weight: bold; margin-bottom: 5px;">确认密码</label>
+            <input type="password" id="confirm_password" name="confirm_password" required
+                   style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+        </div>
+
+        <button type="submit" class="btn" style="border: none; cursor: pointer; font-size: 16px; width: 100%;">
+            📝 注册
+        </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 15px;">
+        已有账号？<a href="/login" style="color: #667eea;">去登录</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - Flask 博客{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>🚀 欢迎，{{ name }}！</h1>
+    <p style="font-size: 18px; color: #555; line-height: 1.8;">
+        这是你的第一个 Flask 博客应用！<br>
+
+        {% if current_user.is_authenticated %}
+            欢迎回来，<strong>{{ current_user.username }}</strong>！🎉
+        {% else %}
+            <a href="/login">登录</a> 或 <a href="/register">注册</a> 开始你的博客之旅！
+        {% endif %}
+    </p>
+    <br>
+    <a href="/blog" class="btn">📖 查看博客</a>
+</div>
+{% endblock %}
